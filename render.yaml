@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: standin
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: LLM_MODEL
+        value: gemini-3.8-flash
+      - key: LLM_API_KEY
+        sync: false

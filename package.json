@@ -1,0 +1,9 @@
+{
+  "name": "standin",
+  "version": "0.1.0",
+  "description": "An agent that repairs a shift rota when someone drops out",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-in: repair a rota when someone drops out</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Stand-in</h1>
+    <p>Someone can't make their shift. Get the smallest change that still follows every rule.</p>
+  </div>
+  <div class="status"><span id="mode">checking model…</span><button id="reset" class="quiet">Reset demo</button></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="rota-title">
+    <h2 id="rota-title">Rota</h2>
+    <div class="scroll"><table id="rota"></table></div>
+    <p class="legend"><span class="key new">proposed</span><span class="key ok">agreed</span><span class="key gap">nobody</span></p>
+    <details>
+      <summary>Use your own rota</summary>
+      <p>Edit the JSON and load it. It stays in this browser.</p>
+      <textarea id="json" rows="12" spellcheck="false" aria-label="Rota as JSON"></textarea>
+      <button id="load">Load rota</button> <span id="load-error" role="alert"></span>
+    </details>
+  </section>
+  <section class="card" aria-labelledby="agent-title">
+    <h2 id="agent-title">Agent</h2>
+    <form id="form">
+      <label>From <select id="sender"></select></label>
+      <input id="message" autocomplete="off" placeholder="I'm sick, can't cook on Thursday" aria-label="Message">
+      <button>Send</button>
+    </form>
+    <div id="chips"></div>
+    <div id="output" aria-live="polite"></div>
+    <details id="trace-box" open><summary>What the agent did</summary><ol id="trace"></ol></details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
